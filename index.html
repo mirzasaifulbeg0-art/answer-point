@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Answer Point — PAN, Voter ID & Government Service Assistance</title>
+<meta name="description" content="Apply for PAN card, Voter ID, Aadhaar updates, certificates and more with expert assistance. Transparent service charges, WhatsApp updates, fast turnaround. Private service provider.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b2a4a;          /* PAN-card ink navy */
+    --ink-deep:#12203c;
+    --paper:#f7f8f5;        /* cool paper */
+    --white:#ffffff;
+    --saffron:#e8891c;      /* accent — used sparingly */
+    --stamp:#1f7a4d;        /* rubber-stamp green */
+    --slate:#45526b;
+    --line:#d9dee8;
+    --radius:14px;
+    --disp:"Bricolage Grotesque", sans-serif;
+    --body:"Public Sans", sans-serif;
+    --mono:"Spline Sans Mono", monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16px}
+  img{max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* ---------- disclaimer strip ---------- */
+  .notice{background:var(--ink-deep);color:#c8d2e6;font-size:12.5px;text-align:center;padding:8px 16px;letter-spacing:.2px}
+  .notice strong{color:#fff;font-weight:600}
+
+  /* ---------- header ---------- */
+  header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand-mark{width:38px;height:38px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:17px;position:relative}
+  .brand-mark::after{content:"";position:absolute;inset:-3px;border:1.5px dashed var(--saffron);border-radius:12px}
+  .brand-name{font-family:var(--disp);font-weight:800;font-size:20px;letter-spacing:-.3px}
+  .brand-name span{color:var(--saffron)}
+  .nav-links{display:flex;gap:28px;list-style:none}
+  .nav-links a{text-decoration:none;font-size:14.5px;font-weight:600;color:var(--slate)}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{background:var(--stamp);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:11px 20px;border-radius:10px;display:inline-flex;align-items:center;gap:8px}
+  .nav-cta:hover{background:#186340}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:18px;cursor:pointer;color:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:72px 0 64px;background:
+    linear-gradient(180deg,#ffffff 0%, var(--paper) 100%)}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .eyebrow{font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--saffron);display:inline-flex;align-items:center;gap:8px}
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--saffron)}
+  h1{font-family:var(--disp);font-weight:800;font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-1.2px;margin:16px 0 18px}
+  h1 em{font-style:normal;color:var(--stamp)}
+  .hero p.lead{font-size:18px;color:var(--slate);max-width:52ch}
+  .hero-langs{font-size:14px;color:var(--slate);margin-top:10px}
+  .hero-actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+  .btn{font-weight:700;font-size:15.5px;padding:15px 28px;border-radius:12px;text-decoration:none;display:inline-flex;align-items:center;gap:9px;transition:transform .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--stamp);color:#fff}
+  .btn-primary:hover{background:#186340}
+  .btn-ghost{background:var(--white);color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .hero-trust{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+  .trust-item{font-size:13.5px;color:var(--slate)}
+  .trust-item b{display:block;font-family:var(--disp);font-size:22px;color:var(--ink);font-weight:800}
+
+  /* signature: stacked document cards */
+  .doc-stack{position:relative;height:400px}
+  .doc{position:absolute;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 14px 34px rgba(27,42,74,.10);padding:22px 24px;width:290px}
+  .doc .form-no{font-family:var(--mono);font-size:11.5px;color:var(--slate);letter-spacing:1px;border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:12px;display:flex;justify-content:space-between}
+  .doc h3{font-family:var(--disp);font-size:19px;font-weight:700;letter-spacing:-.3px}
+  .doc .doc-line{height:7px;border-radius:4px;background:var(--paper);margin-top:10px}
+  .doc .doc-line.short{width:60%}
+  .doc-1{top:8%;left:4%;transform:rotate(-4deg)}
+  .doc-2{top:30%;right:2%;transform:rotate(3deg);z-index:2}
+  .doc-3{bottom:4%;left:14%;transform:rotate(-1.5deg);z-index:3}
+  .stamp-badge{position:absolute;right:16px;bottom:14px;border:2.5px solid var(--stamp);color:var(--stamp);font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:2px;padding:5px 10px;border-radius:6px;transform:rotate(-8deg);opacity:.9}
+
+  /* ---------- sections ---------- */
+  section{padding:76px 0}
+  .sec-head{max-width:640px;margin-bottom:44px}
+  h2{font-family:var(--disp);font-weight:800;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.8px;line-height:1.15;margin:12px 0 12px}
+  .sec-head p{color:var(--slate);font-size:16.5px}
+
+  /* services */
+  #services{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .svc{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--paper);position:relative;transition:box-shadow .2s ease, transform .2s ease}
+  .svc:hover{box-shadow:0 12px 28px rgba(27,42,74,.10);transform:translateY(-3px)}
+  .svc .form-no{font-family:var(--mono);font-size:11px;letter-spacing:1.2px;color:var(--slate);text-transform:uppercase;display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:9px;margin-bottom:14px}
+  .svc h3{font-family:var(--disp);font-size:19.5px;font-weight:700;letter-spacing:-.3px;margin-bottom:6px}
+  .svc p{font-size:14px;color:var(--slate);min-height:44px}
+  .svc-meta{display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px}
+  .svc-price{font-family:var(--mono);font-weight:600;font-size:15px}
+  .svc-price small{display:block;font-size:11px;color:var(--slate);font-weight:400}
+  .svc-days{font-size:12.5px;color:var(--stamp);font-weight:700;background:rgba(31,122,77,.09);padding:4px 10px;border-radius:20px}
+  .svc-note{margin-top:26px;font-size:13px;color:var(--slate)}
+
+  /* how it works */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:step}
+  .step{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;position:relative}
+  .step::before{counter-increment:step;content:counter(step,decimal-leading-zero);font-family:var(--mono);font-weight:600;font-size:13px;color:var(--saffron);letter-spacing:2px}
+  .step h3{font-family:var(--disp);font-size:19px;font-weight:700;margin:10px 0 8px;letter-spacing:-.3px}
+  .step p{font-size:14.5px;color:var(--slate)}
+
+  /* why us */
+  #why{background:var(--ink);color:#e7ecf6}
+  #why h2{color:#fff}
+  #why .sec-head p{color:#aab6cf}
+  #why .eyebrow{color:var(--saffron)}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .why-card{border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:24px;background:rgba(255,255,255,.04)}
+  .why-card h3{font-family:var(--disp);font-size:17.5px;font-weight:700;color:#fff;margin-bottom:8px}
+  .why-card p{font-size:13.8px;color:#aab6cf}
+  .why-icon{width:38px;height:38px;border-radius:9px;background:rgba(232,137,28,.15);display:grid;place-items:center;font-size:18px;margin-bottom:14px}
+
+  /* faq */
+  .faq{max-width:760px}
+  details{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+  summary{font-weight:700;cursor:pointer;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  summary::after{content:"+";font-family:var(--mono);font-size:20px;color:var(--saffron)}
+  details[open] summary::after{content:"–"}
+  details p{margin-top:10px;font-size:14.5px;color:var(--slate)}
+
+  /* contact */
+  #contact{background:var(--white);border-top:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .contact-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .contact-card h3{font-family:var(--disp);font-size:20px;font-weight:800;margin-bottom:18px;letter-spacing:-.3px}
+  .contact-row{display:flex;gap:14px;margin-bottom:16px;font-size:15px}
+  .contact-row .ic{width:34px;height:34px;border-radius:8px;background:var(--white);border:1px solid var(--line);display:grid;place-items:center;flex-shrink:0;font-size:15px}
+  .contact-row b{display:block;font-size:13px;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+  .wa-big{margin-top:8px;width:100%;justify-content:center}
+  form .field{margin-bottom:16px}
+  label{display:block;font-weight:600;font-size:13.5px;margin-bottom:6px;color:var(--slate)}
+  input,select,textarea{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:10px;font-family:var(--body);font-size:15px;background:var(--white);color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--stamp);outline-offset:1px;border-color:var(--stamp)}
+  .form-hint{font-size:12.5px;color:var(--slate);margin-top:14px}
+
+  /* footer */
+  footer{background:var(--ink-deep);color:#8fa0c2;padding:44px 0 30px;font-size:13.5px}
+  .foot-grid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;margin-bottom:28px}
+  .foot-brand{font-family:var(--disp);font-weight:800;font-size:19px;color:#fff}
+  .foot-brand span{color:var(--saffron)}
+  .foot-links{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+  .foot-links a{text-decoration:none}
+  .foot-links a:hover{color:#fff}
+  .foot-disclaimer{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:12.5px;line-height:1.7}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease, transform .55s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* responsive */
+  @media (max-width: 920px){
+    .hero-grid{grid-template-columns:1fr}
+    .doc-stack{height:340px;max-width:420px;margin:0 auto}
+    .svc-grid,.steps{grid-template-columns:repeat(2,1fr)}
+    .why-grid{grid-template-columns:repeat(2,1fr)}
+    .contact-grid{grid-template-columns:1fr}
+  }
+  @media (max-width: 640px){
+    .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--white);flex-direction:column;gap:0;border-bottom:1px solid var(--line);padding:8px 0}
+    .nav-links.open{display:flex}
+    .nav-links li{padding:13px 24px}
+    .menu-btn{display:block}
+    .nav-cta{display:none}
+    .svc-grid,.steps,.why-grid{grid-template-columns:1fr}
+    section{padding:56px 0}
+    .doc{width:240px;padding:18px 20px}
+  }
+</style>
+</head>
+<body>
+
+<div class="notice"><strong>Answer Point is a private assistance service.</strong> We are not affiliated with any Government of India or State Government department. Government fees are paid on official portals; we charge a separate service fee for assistance.</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <div class="brand-mark">A</div>
+      <div class="brand-name">Answer <span>Point</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#why">Why us</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="https://wa.me/910000000000" target="_blank" rel="noopener">WhatsApp us</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">PAN · Voter ID · Aadhaar · Certificates</span>
+      <h1>Government paperwork, <em>done for you</em> — without the queues.</h1>
+      <p class="lead">Apply for PAN cards, Voter ID, Aadhaar updates, passports and state certificates with expert help. Send your documents on WhatsApp, we file the application correctly the first time, and you track everything till delivery.</p>
+      <p class="hero-langs">सरकारी सेवाएँ, आसान तरीके से · সরকারি পরিষেবা, সহজ উপায়ে</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://wa.me/910000000000" target="_blank" rel="noopener">Start on WhatsApp →</a>
+        <a class="btn btn-ghost" href="#services">See all services</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><b>20+</b>services handled</div>
+        <div class="trust-item"><b>Same day</b>filing on most applications</div>
+        <div class="trust-item"><b>100%</b>transparent service fee</div>
+      </div>
+    </div>
+    <div class="doc-stack" aria-hidden="true">
+      <div class="doc doc-1">
+        <div class="form-no"><span>FORM 49A</span><span>NSDL / UTIITSL</span></div>
+        <h3>PAN Card Application</h3>
+        <div class="doc-line"></div><div class="doc-line short"></div>
+      </div>
+      <div class="doc doc-2">
+        <div class="form-no"><span>FORM 6</span><span>ECI</span></div>
+        <h3>New Voter Enrolment</h3>
+        <div class="doc-line"></div><div class="doc-line short"></div>
+      </div>
+      <div class="doc doc-3">
+        <div class="form-no"><span>UIDAI UPDATE</span><span>SSUP</span></div>
+        <h3>Aadhaar Correction</h3>
+        <div class="doc-line"></div><div class="doc-line short"></div>
+        <div class="stamp-badge">FILED ✓</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">What we handle</span>
+      <h2>Every service, filed on the correct form — with the correct documents.</h2>
+      <p>Most rejections happen because of small mistakes: a mismatched name, a wrong proof, a blurry photo. Our job is making sure that never happens to your application.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal">
+        <div class="form-no"><span>Form 49A</span><span>Central</span></div>
+        <h3>PAN Card — New / Correction</h3>
+        <p>New PAN, name or DOB correction, reprint, and PAN–Aadhaar linking.</p>
+        <div class="svc-meta"><div class="svc-price">from ₹250<small>incl. service fee</small></div><div class="svc-days">7–15 days</div></div>
+      </div>
+      <div class="svc reveal">
+        <div class="form-no"><span>Form 6 / 8</span><span>Central</span></div>
+        <h3>Voter ID — New / Correction</h3>
+        <p>New voter enrolment, corrections, address shifting and duplicate EPIC card.</p>
+        <div class="svc-meta"><div class="svc-price">from ₹150<small>incl. service fee</small></div><div class="svc-days">3–6 weeks</div></div>
+      </div>
+      <div class="svc reveal">
+        <div class="form-no"><span>UIDAI SSUP</span><span>Central</span></div>
+        <h3>Aadhaar Update Assistance</h3>
+        <p>Online address, name, DOB and mobile-linking guidance done correctly.</p>
+        <div class="svc-meta"><div class="svc-price">from ₹100<small>service fee only</small></div><div class="svc-days">5–10 days</div></div>
+      </div>
+      <div class="svc reveal">
+        <div class="form-no"><span>Passport Seva</span><span>Central</span></div>
+        <h3>Passport — Fresh / Renewal</h3>
+        <p>Form filling, appointment booking, document checklist and ARN tracking.</p>
+        <div class="svc-meta"><div class="svc-price">from ₹300<small>+ govt. fee</small></div><div class="svc-days">2–6 weeks</div></div>
+      </div>
+      <div class="svc reveal">
+        <div class="form-no"><span>State e-District</span><span>State</span></div>
+        <h3>Income / Caste / Domicile Certificates</h3>
+        <p>Applications through your state's e-district portal with correct proofs.</p>
+        <div class="svc-meta"><div class="svc-price">from ₹150<small>+ govt. fee</small></div><div class="svc-days">1–3 weeks</div></div>
+      </div>
+      <div class="svc reveal">
+        <div class="form-no"><span>Sarathi / Vahan</span><span>State</span></div>
+        <h3>Driving Licence &amp; RC Services</h3>
+        <p>Learner's licence, DL renewal, address change and slot booking help.</p>
+        <div class="svc-meta"><div class="svc-price">from ₹200<small>+ govt. fee</small></div><div class="svc-days">1–4 weeks</div></div>
+      </div>
+      <div class="svc reveal">
+        <div class="form-no"><span>Municipal / Gram</span><span>State</span></div>
+        <h3>Birth &amp; Death Certificates</h3>
+        <p>New registration, corrections and duplicate copies from local bodies.</p>
+        <div class="svc-meta"><div class="svc-price">from ₹150<small>+ govt. fee</small></div><div class="svc-days">1–3 weeks</div></div>
+      </div>
+      <div class="svc reveal">
+        <div class="form-no"><span>PDS Portal</span><span>State</span></div>
+        <h3>Ration Card Services</h3>
+        <p>New card, member addition or removal, and category corrections.</p>
+        <div class="svc-meta"><div class="svc-price">from ₹150<small>+ govt. fee</small></div><div class="svc-days">2–5 weeks</div></div>
+      </div>
+      <div class="svc reveal">
+        <div class="form-no"><span>EPFO / ESIC +</span><span>More</span></div>
+        <h3>Other Digital Services</h3>
+        <p>PF withdrawal help, MSME/Udyam registration, e-Shram card and more — just ask.</p>
+        <div class="svc-meta"><div class="svc-price">Ask us<small>quoted upfront</small></div><div class="svc-days">Varies</div></div>
+      </div>
+    </div>
+    <p class="svc-note">※ Turnaround times are set by the respective government departments and can vary. Our service fee is quoted upfront and shown separately from official government fees. <em>(Prices shown are samples — edit before publishing.)</em></p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Three steps. No queues. No confusion.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <h3>Send documents on WhatsApp</h3>
+        <p>Tell us which service you need. We send you an exact checklist and you share photos of your documents — from home.</p>
+      </div>
+      <div class="step reveal">
+        <h3>We verify &amp; file the same day</h3>
+        <p>We check every detail against the department's requirements, fill the correct form, pay the official fee on the official portal, and share your acknowledgement number.</p>
+      </div>
+      <div class="step reveal">
+        <h3>Track till it reaches your hand</h3>
+        <p>You get status updates on WhatsApp until the card or certificate is issued. If the department raises a query, we handle the response.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Why people choose us</span>
+      <h2>Built on trust, not shortcuts.</h2>
+      <p>We assist with official processes only — no "agents", no fake promises, no hidden charges.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">₹</div>
+        <h3>Upfront pricing</h3>
+        <p>Government fee and our service fee are always shown separately, before you pay anything.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🔒</div>
+        <h3>Document safety</h3>
+        <p>Your documents are used only for your application and deleted from our devices after completion.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">✓</div>
+        <h3>First-time-right filing</h3>
+        <p>We cross-check names, spellings and proofs before submission — the #1 reason applications get rejected.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">💬</div>
+        <h3>Updates in your language</h3>
+        <p>Support in English, हिन्दी and বাংলা, with acknowledgement numbers you can verify yourself on official portals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Common questions</span>
+      <h2>Before you ask —</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal">
+        <summary>Are you a government office?</summary>
+        <p>No. We are a private assistance service. All applications are filed on official government portals in your name, and all government fees go directly to the government. We charge a separate, clearly-stated service fee for doing the work correctly on your behalf.</p>
+      </details>
+      <details class="reveal">
+        <summary>Can I do these applications myself for free?</summary>
+        <p>Yes — every service we offer can be done directly on official portals by paying only the government fee. People choose us to save time, avoid mistakes and rejections, and get help in their own language.</p>
+      </details>
+      <details class="reveal">
+        <summary>How do I know my application was really filed?</summary>
+        <p>We share the official acknowledgement/ARN number with you immediately after filing. You can verify it yourself anytime on the department's official website.</p>
+      </details>
+      <details class="reveal">
+        <summary>What if my application gets rejected?</summary>
+        <p>If a rejection happens due to an error on our side, we re-file at no extra service charge. If the department raises a document query, we help you respond to it.</p>
+      </details>
+      <details class="reveal">
+        <summary>Is my personal data safe?</summary>
+        <p>We use your documents only for the application you requested, never share them with third parties, and delete them from our devices once your service is complete.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Get started</span>
+      <h2>Tell us what you need. We'll reply within working hours.</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <h3>Reach us directly</h3>
+        <div class="contact-row"><div class="ic">📞</div><div><b>Phone / WhatsApp</b>+91 00000 00000</div></div>
+        <div class="contact-row"><div class="ic">✉️</div><div><b>Email</b>hello@yourdomain.in</div></div>
+        <div class="contact-row"><div class="ic">📍</div><div><b>Visit us</b>Shop address line 1, Locality,<br>City, State — PIN</div></div>
+        <div class="contact-row"><div class="ic">🕘</div><div><b>Hours</b>Mon–Sat, 10:00 AM – 8:00 PM</div></div>
+        <a class="btn btn-primary wa-big" href="https://wa.me/910000000000" target="_blank" rel="noopener">Chat on WhatsApp →</a>
+      </div>
+      <div class="contact-card reveal">
+        <h3>Or send a request</h3>
+        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" required autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="service">Service needed</label>
+            <select id="service" name="service" required>
+              <option value="">Choose a service…</option>
+              <option>PAN Card — New / Correction</option>
+              <option>Voter ID — New / Correction</option>
+              <option>Aadhaar Update Assistance</option>
+              <option>Passport — Fresh / Renewal</option>
+              <option>Income / Caste / Domicile Certificate</option>
+              <option>Driving Licence / RC</option>
+              <option>Birth / Death Certificate</option>
+              <option>Ration Card</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="msg">Anything we should know? (optional)</label>
+            <textarea id="msg" name="message" rows="3"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit" style="border:none;cursor:pointer;width:100%;justify-content:center">Send request</button>
+          <p class="form-hint">Do not send Aadhaar numbers, OTPs or passwords through this form. We will ask for documents only on WhatsApp after confirming your request.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Answer <span>Point</span></div>
+        <p style="max-width:34ch;margin-top:8px">Assistance for central &amp; state government digital services — done right, the first time.</p>
+      </div>
+      <ul class="foot-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="foot-disclaimer">
+      <strong style="color:#c8d2e6">Disclaimer:</strong> Answer Point is an independent, privately owned service provider and is not associated with, endorsed by, or affiliated to any Government of India ministry, department, or State Government body. All trademarks, form names and scheme names belong to their respective government departments. Applications are submitted on official government portals; official fees are payable to the government and are separate from our service charges. Processing timelines are controlled entirely by the respective departments.<br><br>
+      © <span id="yr"></span> Answer Point. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile menu
+  const btn = document.getElementById('menuBtn');
+  const links = document.getElementById('navLinks');
+  btn.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
